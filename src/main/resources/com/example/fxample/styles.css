@@ -1,0 +1,297 @@
+/* ==========================================================================
+   TicketSolutions - one stylesheet for every screen.
+   Put this file next to the .fxml files (same resources folder as Login.fxml).
+   Each FXML loads it with  stylesheets="@styles.css"
+   ========================================================================== */
+
+.root {
+    /* palette */
+    -ink: #1E1537;
+    -ink-soft: #2C2150;
+    -brand: #6D28D9;
+    -brand-dark: #5B21B6;
+    -brand-light: #8B5CF6;
+    -brand-tint: #EDE4FF;
+    -paper: #F5F3FA;
+    -surface: #FFFFFF;
+    -text: #2A1F44;
+    -muted: #6B6485;
+    -line: #E3DDF0;
+    -ok: #1F8A5B;
+    -warn: #B7791F;
+    -bad: #C0392B;
+
+    /* priority colours (same four everywhere) */
+    -crit: #C0392B;
+    -high: #D9730D;
+    -med: #2E7DB5;
+    -low: #7A8499;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- page backgrounds ---------- */
+.app-root      { -fx-background-color: -paper; }
+.auth-page     { -fx-background-color: linear-gradient(to bottom right, -brand, -brand-light); }
+.dialog-root   { -fx-background-color: -paper; }
+
+/* ---------- sign in / sign up card ---------- */
+.auth-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(30,21,55,0.35), 32, 0.0, 0, 12);
+}
+.brand-panel {
+    -fx-background-color: -ink;
+    -fx-background-radius: 14 0 0 14;
+    -fx-padding: 40 36 36 36;
+}
+.form-panel { -fx-padding: 40 48 36 48; }
+
+.brand-logo     { -fx-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; }
+.brand-tagline  { -fx-fill: #CFC5E6; -fx-font-size: 14px; }
+.brand-legend-title { -fx-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; }
+.brand-legend-item  { -fx-fill: #EDE4FF; -fx-font-size: 13px; }
+.brand-legend-note  { -fx-fill: #A99BCB; -fx-font-size: 12px; }
+
+.dot            { -fx-stroke: transparent; }
+.dot-critical   { -fx-fill: -crit; }
+.dot-high       { -fx-fill: -high; }
+.dot-medium     { -fx-fill: -med; }
+.dot-low        { -fx-fill: -low; }
+
+.form-title { -fx-fill: -text; -fx-font-size: 24px; -fx-font-weight: bold; }
+.form-sub   { -fx-fill: -muted; -fx-font-size: 13px; }
+.field-label{ -fx-text-fill: -text; -fx-font-weight: bold; -fx-font-size: 12px; }
+.hint       { -fx-fill: -muted; -fx-font-size: 12px; }
+.muted      { -fx-fill: -muted; }
+
+/* ---------- inputs ---------- */
+.text-field, .password-field {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-padding: 9 12;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: #A69FBA;
+}
+.text-field:focused, .password-field:focused, .text-area:focused {
+    -fx-border-color: -brand;
+}
+.text-area {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-padding: 0;
+}
+.text-area .content {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+}
+.text-area .scroll-pane { -fx-background-color: transparent; }
+.text-area { -fx-text-fill: -text; -fx-prompt-text-fill: #A69FBA; }
+
+.choice-box {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-padding: 5 8;
+}
+.choice-box:focused, .choice-box:showing { -fx-border-color: -brand; }
+.choice-box .label { -fx-text-fill: -text; }
+.choice-box .open-button .arrow { -fx-background-color: -muted; }
+
+/* ---------- buttons ---------- */
+.button {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-padding: 8 18;
+    -fx-text-fill: -brand-dark;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.button:hover   { -fx-background-color: -brand-tint; }
+.button:pressed { -fx-background-color: #DDCFFB; }
+.button:focused { -fx-border-color: -brand; }
+.button:disabled{ -fx-opacity: 0.4; }
+
+.button-primary {
+    -fx-background-color: -brand;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+.button-primary:hover   { -fx-background-color: -brand-dark; }
+.button-primary:pressed { -fx-background-color: #4C1D95; }
+.button-primary:focused { -fx-border-color: -ink; }
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 2;
+    -fx-text-fill: -brand;
+    -fx-underline: false;
+}
+.link-button:hover   { -fx-background-color: transparent; -fx-underline: true; }
+.link-button:pressed { -fx-background-color: transparent; }
+
+/* ---------- sidebar ---------- */
+.sidebar {
+    -fx-background-color: -ink;
+    -fx-padding: 28 14 20 14;
+    -fx-spacing: 6;
+}
+.sidebar-brand { -fx-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.sidebar-role  { -fx-fill: #A99BCB; -fx-font-size: 12px; }
+.nav           { -fx-padding: 26 0 0 0; }
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-text-fill: #D8CFF0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14;
+    -fx-font-weight: normal;
+}
+.nav-button:hover   { -fx-background-color: rgba(255,255,255,0.10); -fx-text-fill: white; }
+.nav-button:pressed { -fx-background-color: rgba(255,255,255,0.16); }
+.nav-button:focused { -fx-border-color: -brand-light; }
+.nav-active, .nav-active:hover {
+    -fx-background-color: -brand;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: default;
+}
+
+/* ---------- content area ---------- */
+.content   { -fx-padding: 26 28 24 28; -fx-spacing: 16; }
+.page-title{ -fx-fill: -text; -fx-font-size: 24px; -fx-font-weight: bold; }
+.page-sub  { -fx-fill: -muted; -fx-font-size: 13px; }
+.welcome-text { -fx-fill: -muted; -fx-font-size: 13px; }
+.welcome-name { -fx-fill: -text; -fx-font-size: 13px; -fx-font-weight: bold; }
+.toolbar   { -fx-spacing: 10; }
+
+/* ---------- dashboard tiles + chart card ---------- */
+.tile {
+    -fx-background-color: -surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-padding: 16 18 16 18;
+}
+.tile-text    { -fx-fill: -text; -fx-font-size: 15px; -fx-font-weight: bold; }
+.tile-total      { -fx-border-color: -line -line -line -brand;  -fx-border-width: 1 1 1 5; }
+.tile-pending    { -fx-border-color: -line -line -line -warn;   -fx-border-width: 1 1 1 5; }
+.tile-resolved   { -fx-border-color: -line -line -line -ok;     -fx-border-width: 1 1 1 5; }
+.tile-unresolved { -fx-border-color: -line -line -line -bad;    -fx-border-width: 1 1 1 5; }
+
+.card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-padding: 14 16 10 16;
+}
+
+.chart { -fx-background-color: transparent; }
+.chart-title { -fx-text-fill: -text; -fx-font-size: 14px; -fx-font-weight: bold; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines   { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: #EFEAF7; }
+.chart-alternative-row-fill  { -fx-fill: transparent; -fx-stroke: transparent; }
+.axis { -fx-tick-label-fill: -muted; -fx-font-size: 11px; }
+.axis-tick-mark, .axis-minor-tick-mark { -fx-stroke: transparent; }
+.chart-legend { -fx-background-color: transparent; -fx-padding: 4; }
+
+.default-color0.chart-series-line { -fx-stroke: -brand; -fx-stroke-width: 2.5px; }
+.default-color0.chart-line-symbol { -fx-background-color: -brand, white; }
+.default-color1.chart-series-line { -fx-stroke: -ok; -fx-stroke-width: 2.5px; }
+.default-color1.chart-line-symbol { -fx-background-color: -ok, white; }
+.default-color0.chart-legend-item-symbol { -fx-background-color: -brand; }
+.default-color1.chart-legend-item-symbol { -fx-background-color: -ok; }
+
+/* a chart with only the "Resolved" line (technician dashboard) uses the green */
+.chart-resolved-only .default-color0.chart-series-line { -fx-stroke: -ok; }
+.chart-resolved-only .default-color0.chart-line-symbol { -fx-background-color: -ok, white; }
+.chart-resolved-only .default-color0.chart-legend-item-symbol { -fx-background-color: -ok; }
+
+/* ---------- tables ---------- */
+.table-view {
+    -fx-background-color: -surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view .column-header-background {
+    -fx-background-color: -paper;
+    -fx-background-radius: 10 10 0 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-size: 40;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -line transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 4 0 4;
+}
+.table-view .table-row-cell {
+    -fx-cell-size: 40px;
+    -fx-background-color: -surface;
+    -fx-border-color: transparent transparent #EFEAF7 transparent;
+}
+.table-view .table-row-cell:hover    { -fx-background-color: #F8F5FF; }
+.table-view .table-row-cell:selected { -fx-background-color: -brand-tint; }
+.table-view .table-cell {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 8 0 8;
+}
+.table-view .table-row-cell:selected .table-cell { -fx-text-fill: -text; }
+.table-view:focused { -fx-border-color: -line; }
+.table-view .placeholder .label { -fx-text-fill: -muted; -fx-font-size: 13px; }
+
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #CFC5E6; -fx-background-radius: 6; }
+.scroll-bar:vertical .increment-button, .scroll-bar:vertical .decrement-button,
+.scroll-bar:horizontal .increment-button, .scroll-bar:horizontal .decrement-button {
+    -fx-padding: 0; -fx-background-color: transparent;
+}
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-padding: 0; }
+
+/* ---------- dialogs (New ticket, Escalate) ---------- */
+.dialog-header { -fx-background-color: -ink; -fx-padding: 20 26 18 26; -fx-spacing: 3; }
+.dialog-title  { -fx-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.dialog-sub    { -fx-fill: #CFC5E6; -fx-font-size: 13px; }
+.dialog-body   { -fx-padding: 22 26 8 26; -fx-spacing: 14; }
+.dialog-footer { -fx-padding: 12 26 22 26; -fx-spacing: 10; }
+
+.guide {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12;
+    -fx-spacing: 6;
+}
+.guide-title { -fx-fill: -text; -fx-font-size: 12px; -fx-font-weight: bold; }
+.guide-item  { -fx-fill: -muted; -fx-font-size: 12px; }
+
+.error-text { -fx-fill: -bad; -fx-font-size: 13px; -fx-font-weight: bold; }
+.divider    { -fx-background-color: -line; -fx-pref-height: 1; -fx-min-height: 1; -fx-max-height: 1; }

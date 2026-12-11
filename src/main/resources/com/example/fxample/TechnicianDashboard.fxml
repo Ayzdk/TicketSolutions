@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fxample.TechnicianDashboardController" prefWidth="1200.0" prefHeight="720.0" stylesheets="@styles.css" styleClass="app-root">
+      <left>
+         <VBox styleClass="sidebar" prefWidth="208.0" minWidth="208.0" maxWidth="208.0">
+            <Text styleClass="sidebar-brand" text="TicketSolutions"/>
+            <Text styleClass="sidebar-role" text="Technician console"/>
+            <VBox styleClass="nav" spacing="4.0">
+            <Button mnemonicParsing="false" text="Dashboard" maxWidth="Infinity" styleClass="nav-button, nav-active"/>
+            <Button mnemonicParsing="false" onAction="#TicketOverviewButton" text="Ticket overview" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button mnemonicParsing="false" onAction="#TicketHistoryButton" text="History" maxWidth="Infinity" styleClass="nav-button"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+         <Button mnemonicParsing="false" onAction="#onLogout" text="Log out" maxWidth="Infinity" styleClass="nav-button"/>
+         </VBox>
+      </left>
+   <center>
+         <VBox styleClass="content">
+            <HBox alignment="CENTER_LEFT">
+               <VBox spacing="2.0">
+                  <Text styleClass="page-title" text="Dashboard"/>
+                  <Text styleClass="page-sub" text="Your workload and the shared Unresolved pool."/>
+               </VBox>
+               <Region HBox.hgrow="ALWAYS"/>
+               <HBox alignment="CENTER_RIGHT">
+                  <Text styleClass="welcome-text" text="Welcome, "/>
+                  <Text fx:id="welcomeUser" styleClass="welcome-name" text="User"/>
+               </HBox>
+            </HBox>
+            <HBox styleClass="toolbar" alignment="CENTER_LEFT">
+               <Button mnemonicParsing="false" onAction="#Refresh" text="Refresh"/>
+            </HBox>
+            <HBox spacing="14.0">
+               <VBox styleClass="tile, tile-total" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                  <Text fx:id="YourTicket" styleClass="tile-text" text="Your Ticket: " wrappingWidth="190.0"/>
+               </VBox>
+               <VBox styleClass="tile, tile-pending" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                  <Text fx:id="PendingTicket" styleClass="tile-text" text="Pending Ticket: " wrappingWidth="190.0"/>
+               </VBox>
+               <VBox styleClass="tile, tile-resolved" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                  <Text fx:id="ResolvedTicket" styleClass="tile-text" text="Resolved Ticket: " wrappingWidth="190.0"/>
+               </VBox>
+               <VBox styleClass="tile, tile-unresolved" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                  <Text fx:id="UnresolvedTicket" styleClass="tile-text" text="Unresolved Ticket: " wrappingWidth="190.0"/>
+               </VBox>
+            </HBox>
+            <VBox styleClass="card" VBox.vgrow="ALWAYS">
+               <LineChart fx:id="ticketChart" title="Tickets you resolved (last 7 days)" styleClass="chart, chart-resolved-only" legendSide="BOTTOM" animated="false" VBox.vgrow="ALWAYS">
+                  <xAxis><CategoryAxis side="BOTTOM"/></xAxis>
+                  <yAxis><NumberAxis side="LEFT"/></yAxis>
+               </LineChart>
+            </VBox>
+         </VBox>
+   </center>
+</BorderPane>

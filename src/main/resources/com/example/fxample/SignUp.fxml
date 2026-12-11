@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fxample.SignUpController" prefWidth="1200.0" prefHeight="720.0" stylesheets="@styles.css" styleClass="auth-page">
+   <HBox styleClass="auth-card" prefWidth="880.0" prefHeight="620.0" minWidth="880.0" minHeight="620.0" maxWidth="880.0" maxHeight="620.0">
+         <VBox styleClass="brand-panel" prefWidth="340.0" minWidth="340.0" maxWidth="340.0" spacing="14.0">
+            <Text styleClass="brand-logo" text="TicketSolutions"/>
+            <Text styleClass="brand-tagline" text="Report a computer problem and follow your ticket until it is resolved." wrappingWidth="268.0"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Text styleClass="brand-legend-title" text="How tickets are served"/>
+            <VBox spacing="8.0">
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <Circle radius="5.0" styleClass="dot, dot-critical"/>
+                     <Text styleClass="brand-legend-item" text="Critical"/>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <Circle radius="5.0" styleClass="dot, dot-high"/>
+                     <Text styleClass="brand-legend-item" text="High"/>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <Circle radius="5.0" styleClass="dot, dot-medium"/>
+                     <Text styleClass="brand-legend-item" text="Medium"/>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <Circle radius="5.0" styleClass="dot, dot-low"/>
+                     <Text styleClass="brand-legend-item" text="Low"/>
+                  </HBox>
+            </VBox>
+            <Text styleClass="brand-legend-note" text="Higher levels go first. Within a level, the earliest ticket goes first." wrappingWidth="268.0"/>
+         </VBox>
+         <VBox styleClass="form-panel" HBox.hgrow="ALWAYS" spacing="14.0">
+            <Text styleClass="form-title" text="Create an account"/>
+            <Text styleClass="form-sub" text="Students report problems. Technicians resolve them."/>
+               <VBox spacing="6.0">
+                  <Label styleClass="field-label" text="Student ID"/>
+                  <TextField fx:id="UsernameTextField" promptText="Your Student ID"/>
+               </VBox>
+               <VBox spacing="6.0">
+                  <Label styleClass="field-label" text="Full name"/>
+                  <TextField fx:id="FullName" promptText="First and last name"/>
+               </VBox>
+               <VBox spacing="6.0">
+                  <Label styleClass="field-label" text="Password"/>
+                  <PasswordField fx:id="PasswordField" promptText="At least 6 characters"/>
+               </VBox>
+            <HBox spacing="14.0">
+               <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                  <Label styleClass="field-label" text="Account type"/>
+                  <ChoiceBox fx:id="Type" maxWidth="Infinity"/>
+               </VBox>
+               <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                  <Label styleClass="field-label" text="Specialty (technicians only)"/>
+                  <ChoiceBox fx:id="Specialty" maxWidth="Infinity"/>
+               </VBox>
+            </HBox>
+            <Text styleClass="hint" text="Tickets of your specialty are assigned to you first." wrappingWidth="440.0"/>
+            <Button mnemonicParsing="false" onAction="#onSignUp" text="Create account" defaultButton="true" maxWidth="Infinity" styleClass="button, button-primary"/>
+            <HBox alignment="CENTER" spacing="4.0">
+               <Text styleClass="hint" text="Already registered?"/>
+               <Button mnemonicParsing="false" onAction="#onLogin" text="Back to log in" styleClass="button, link-button"/>
+            </HBox>
+         </VBox>
+   </HBox>
+</StackPane>

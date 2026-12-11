@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fxample.EscalateController" prefWidth="400.0" prefHeight="430.0" stylesheets="@styles.css" styleClass="dialog-root">
+   <top>
+      <VBox styleClass="dialog-header">
+         <Text styleClass="dialog-title" text="Escalate ticket"/>
+         <Text fx:id="ticketLabel" styleClass="dialog-sub" text="Ticket"/>
+      </VBox>
+   </top>
+   <center>
+      <VBox styleClass="dialog-body">
+         <Text styleClass="hint" text="Hand this ticket to an online technician who has not worked on it. It joins the end of their queue." wrappingWidth="340.0"/>
+         <VBox spacing="6.0">
+            <Label styleClass="field-label" text="Hand over to"/>
+            <ChoiceBox fx:id="technicianChoice" maxWidth="Infinity"/>
+         </VBox>
+         <Text fx:id="noTechnicianText" styleClass="error-text" text="" wrappingWidth="340.0"/>
+         <Region styleClass="divider"/>
+         <Text styleClass="hint" text="Cannot be solved by the technicians online? Move it to the shared Unresolved pool. Every technician except you can take it." wrappingWidth="340.0"/>
+         <Button mnemonicParsing="false" onAction="#onUnresolved" text="Move to Unresolved" maxWidth="Infinity"/>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox styleClass="dialog-footer" alignment="CENTER_RIGHT">
+         <Button mnemonicParsing="false" onAction="#onCancel" text="Cancel" cancelButton="true"/>
+         <Button fx:id="escalateButton" mnemonicParsing="false" onAction="#onEscalate" text="Escalate" styleClass="button, button-primary"/>
+      </HBox>
+   </bottom>
+</BorderPane>
