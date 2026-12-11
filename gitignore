@@ -1,0 +1,66 @@
+# ---------- Build output ----------
+target/
+build/
+out/
+bin/
+*.class
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+
+# Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---------- Packaged files ----------
+*.jar
+# keep driver jars added by hand (UCanAccess, JavaFX) if they live in lib/
+!lib/*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# ---------- Logs ----------
+*.log
+hs_err_pid*
+replay_pid*
+
+# ---------- IntelliJ IDEA ----------
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ---------- Eclipse ----------
+.classpath
+.project
+.settings/
+
+# ---------- NetBeans ----------
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+
+# ---------- VS Code ----------
+.vscode/
+
+# ---------- Microsoft Access ----------
+# Lock file Access creates while the database is open
+*.laccdb
+*.ldb
+
+# Uncomment to keep the database out of the repository
+# (it holds account passwords in plain text)
+# HDTS_Database.accdb
+
+# Benchmark database copies
+*_copy.accdb
+*.bak
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+desktop.ini
